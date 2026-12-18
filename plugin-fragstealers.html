@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Pinnacle SMP — a community-driven, whitelisted Vanilla+ Minecraft server.">
+    <meta name="description" content="Protect containers, share access, set up a shop, or receive items by mail.">
     <meta name="theme-color" content="#102b48">
     <meta property="og:type" content="website">
     <meta property="og:title" content="FragStealers Plugin Guide | Pinnacle SMP">
-    <meta property="og:description" content="Pinnacle SMP — a community-driven, whitelisted Vanilla+ Minecraft server.">
+    <meta property="og:description" content="Protect containers, share access, set up a shop, or receive items by mail.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="FragStealers Plugin Guide | Pinnacle SMP">
-    <meta name="twitter:description" content="Pinnacle SMP — a community-driven, whitelisted Vanilla+ Minecraft server.">
+    <meta name="twitter:description" content="Protect containers, share access, set up a shop, or receive items by mail.">
     <meta property="og:image" content="assets/images/social-card.webp">
     <meta name="twitter:image" content="assets/images/social-card.webp">
     <title>FragStealers Plugin Guide | Pinnacle SMP</title>
@@ -46,14 +46,18 @@
     
     
     <main id="main-content" class="content site-main">
-      <section class="hero hero-interior"><div class="hero-background"></div><div class="container interior-hero-content"><p class="hero-eyebrow">PLUGIN GUIDE</p><h1>FragStealers</h1><p>Player-facing guidance for the plugins used on Pinnacle SMP.</p></div></section>
+      <section class="hero hero-interior"><div class="hero-background"></div><div class="container interior-hero-content"><p class="hero-eyebrow">PLUGIN GUIDE</p><h1>FragStealers</h1><p>Protect containers, share access, set up a shop, or receive items by mail.</p></div></section>
       <section class="interior-section"><div class="container"><div class="interior-content">
       <section class="box">
         <div class="box-body">
           
           
 
-          <div class="wiki-updated" role="note"><strong>WIKI LAST REVIEWED: OCTOBER 8, 2026</strong><span>Installed version: <strong>FragStealers 26.3-1.2.0 Beta 2</strong>. Paper 26.3 beta: updated shop item catalog and continued support for existing protection, trust, shop, and mailbox data.</span></div>
+          <div class="wiki-updated" role="note">
+  <strong>Stable release 26.3-1.2.0 · Reviewed December 17, 2026</strong>
+  <span>The Paper 26.3 shop catalog adds Poplar and Camping &amp; Comfort groups. Existing locks, trust settings, mailboxes, and earnings carry over. <a href="https://github.com/mccreeper1318/fragstealers/releases/tag/26.3-1.2.0" target="_blank" rel="noopener noreferrer">View release 26.3-1.2.0</a></span>
+</div>
+
 
           <div class="plugin-summary">
             <span class="plugin-type">SECURITY, SHOPS, MAIL &amp; TRUSTED ACCESS</span>
@@ -65,32 +69,21 @@
             <p>Players can protect supported containers, run shops, receive mailed items, and grant specific players limited or full management access without giving up ownership of the protection.</p>
           </div>
 
-          <h2>Trusted Access Features</h2>
-          <ul class="icon-list">
-            <li>Protection owners can now trust individual players with either <strong>access</strong> or <strong>manage</strong> permissions.</li>
-            <li>New commands let owners add, update, remove, and list trusted players while looking at a protection within six blocks.</li>
-            <li>Trusted access now works with ordinary locks, shops, and mailboxes.</li>
-            <li>Access-level shop users can restock only the configured sale item and cannot remove stock or collect payments.</li>
-            <li>Manage-level shop users can restock, remove stock, collect payments, and finish setting up an unconfigured shop.</li>
-            <li>Access-level mailbox users can collect mail through a restricted pickup view but cannot insert or rearrange items.</li>
-            <li>Manage-level mailbox users can fully manage mailbox contents.</li>
-            <li>Open shop and mailbox sessions recheck authorization, so revoked trust takes effect without requiring the player to reconnect.</li>
-            <li>Protected shop and mailbox menus now block more inventory bypass methods, including hotbar swaps, offhand swaps, shift-clicking, dragging, dropping, cloning, and collect-to-cursor actions.</li>
-            <li>Trust entries are automatically removed when the related lock, shop, or mailbox protection is removed.</li>
-          </ul>
+          <h2>Paper 26.3 Shop Items</h2>
+          <p>Find Poplar wood in its own group and look under <strong>Camping &amp; Comfort</strong> for items such as straw beds and cushions. The catalog also includes red shrubs, shelf mushrooms, and new wool and concrete stairs and slabs. You can sell specialized explorer maps, but you cannot use them as payment.</p>
 
-          <h2>Paper 26.3 Compatibility</h2><div class="note-box">The 26.3 update adds newer Minecraft materials to the shop item catalog (including Poplar wood and camping/decorative blocks). Existing locks, shops, mailboxes, trusted-player settings, stored earnings, and configurations carry forward from the previous version. Specialized explorer-map variants are not usable as shop payment items.</div><h2>Supported Containers</h2>
+          <h2>Supported Containers</h2>
           <ul class="icon-list">
             <li>Chests</li>
             <li>Trapped chests</li>
             <li>Double chests</li>
             <li>Barrels</li>
           </ul>
-          <div class="note-box"><strong>Before creating a protection:</strong> The container must be empty, and one container cannot be registered as more than one FragStealers type.</div>
+          <div class="note-box">An ordinary <code>[fs]</code> lock works even when the container already holds items. Empty the container before creating a shop or mailbox. Each container can have only one protection type.</div>
 
           <h2>Protected Storage</h2>
           <ol class="step-list">
-            <li>Attach a sign directly to the side of an empty supported container, or place a standing sign directly above it.</li>
+            <li>Attach a sign directly to the side of a supported container, or place a standing sign directly above it.</li>
             <li>Put <code>[fs]</code> on the first line.</li>
             <li>Finish editing the sign. It changes to <strong>[protected]</strong> and displays the owner's name.</li>
           </ol>
@@ -103,7 +96,7 @@
           </ul>
 
           <h2>Trusted Player Access</h2>
-          <p>Trust commands must be used in game while the owner is looking directly at the FragStealers sign or protected container from no more than six blocks away.</p>
+          <p>Stand within six blocks and look at your protection sign or container. You can trust anyone the server already knows, even if they are offline. For example, <code>/fs trust Alex access</code> lets Alex restock your shop without collecting your earnings.</p>
           <table class="command-table">
             <thead><tr><th>Command</th><th>What it does</th></tr></thead>
             <tbody>
@@ -120,12 +113,14 @@
             <tbody>
               <tr><td>Ordinary lock</td><td>Open and use the protected container.</td><td>Same container access as the access level.</td></tr>
               <tr><td>Shop</td><td>Add only the configured sale material. Cannot remove stock or collect payments.</td><td>Add or remove stock, collect payments, and configure an unconfigured shop.</td></tr>
-              <tr><td>Mailbox</td><td>Deposit items and collect mail through a restricted pickup view.</td><td>Fully manage mailbox contents.</td></tr>
+              <tr><td>Mailbox</td><td>Deposit mail normally and collect it in a restricted pickup view. You cannot add or rearrange items in that view.</td><td>Fully manage mailbox contents.</td></tr>
             </tbody>
           </table>
 
           <div class="warning-box"><strong>Ownership remains with the owner:</strong> Only the protection owner can change its trust list. Trusted players and Master Key administrators cannot change another player's trusted users.</div>
           <div class="note-box"><strong>Name changes are safe:</strong> Trust follows the player's Minecraft account rather than transferring to someone else who later uses the old name.</div>
+
+          <p>Open menus recheck permissions, so revoking access takes effect without a reconnect. Removing a protection clears its trust list.</p>
 
           <h2>Player Shops</h2>
           <ol class="step-list">
@@ -143,8 +138,9 @@
             <li>Access-level trusted users can restock only the correct sale material.</li>
           </ul>
 
-          <h3>Shop Item Search</h3>
-          <div class="warning-box"><strong>Currently buggy:</strong> The anvil shop search does not currently work. Use the normal item-selection list when setting up a shop.</div>
+          <h3>Finding an Item</h3>
+          <p>Choose a category, a subcategory, and then the item. Use <strong>Previous</strong> and <strong>Next</strong> to browse long lists. Choose <strong>Back</strong> to change categories without cancelling setup.</p>
+          <p>The shop keeps traded payment stacks intact, including custom names and other item details, until someone authorized collects them.</p>
 
           <h2>Virtual Mailboxes</h2>
           <h3>Creating Your Own Mailbox</h3>
@@ -184,6 +180,9 @@
                 <tr><td><code>/fs reload</code></td><td>Reloads FragStealers server settings without deleting saved protections.</td></tr>
               </tbody>
             </table>
+
+            <h3>Locking Storage for Another Player</h3>
+            <p>With a genuine Master Key in hand, put <code>[fs]</code> on the first sign line and the known player’s name on the second. That player owns the lock. The container can already hold items. FragStealers logs the action.</p>
 
             <h3>Creating a Mailbox for Another Player</h3>
             <p>Authorized staff can hold a genuine Master Key in either hand and create a mailbox for a known player using:</p>
