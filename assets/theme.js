@@ -2,6 +2,14 @@
   const THEME_STORAGE_KEY = 'pinnacle-theme';
   const root = document.documentElement;
 
+  // New Year 2027 favicon. Resolve relative to this script so PR previews work too.
+  const holidayLogoUrl = new URL('images/pinnacle-new-year-2027.webp', document.currentScript.src).href;
+  document.querySelectorAll('link[rel~="icon"]').forEach(icon => {
+    icon.dataset.standardHref = icon.getAttribute('href') || '';
+    icon.href = holidayLogoUrl;
+    icon.type = 'image/webp';
+  });
+
   const readStoredTheme = () => {
     try {
       return window.localStorage.getItem(THEME_STORAGE_KEY) === 'light' ? 'light' : 'dark';

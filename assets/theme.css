@@ -503,3 +503,22 @@ html[data-theme="dark"] .page-members .members-total {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* New Year 2027 logo override. Original mountain SVGs remain in page markup.
+   Remove this block to restore the standard header/footer marks. */
+.brand-icon {
+  background-image: url("images/pinnacle-new-year-2027.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.brand-icon > svg { visibility: hidden; }
+.footer-brand::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 29px;
+  width: 29px;
+  height: 29px;
+  background: url("images/pinnacle-new-year-2027.webp") center / contain no-repeat;
+}
+.footer-brand > svg { display: none; }
