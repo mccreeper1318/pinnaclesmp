@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Read server announcements when you join and reopen earlier updates in Minecraft.">
+    <meta name="theme-color" content="#102b48">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ServerChangelogs Plugin Guide | Pinnacle SMP">
+    <meta property="og:description" content="Read server announcements when you join and reopen earlier updates in Minecraft.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ServerChangelogs Plugin Guide | Pinnacle SMP">
+    <meta name="twitter:description" content="Read server announcements when you join and reopen earlier updates in Minecraft.">
+    <meta property="og:image" content="assets/images/social-card.webp">
+    <meta name="twitter:image" content="assets/images/social-card.webp">
+    <title>ServerChangelogs Plugin Guide | Pinnacle SMP</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/theme.css">
+  </head>
+  <body class="inner-page page-plugin-serverchangelogs">
+
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" data-header>
+      <div class="container nav-shell">
+        <a class="brand-lockup" href="index.html" aria-label="Pinnacle SMP home">
+          <span class="brand-icon"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 8-14 4 7 3-4 6 11H3Z"/><path d="m8 12 3-2 3 3"/></svg></span>
+          <span class="brand-name">PINNACLE <span>SMP</span></span>
+        </a>
+        <button class="mobile-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+          <a class="nav-link" href="index.html">Home</a><a class="nav-link" href="about.html">About</a><a class="nav-link" href="season12.html">Season 12</a><a class="nav-link" href="news.html">News</a><a class="nav-link" href="members.html">Members</a><a class="nav-link" href="rules.html">Rules</a>
+          <details class="nav-more has-active">
+            <summary>More <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg></summary>
+            <div class="nav-dropdown"><a class="dropdown-link" href="gallery.html">Gallery</a><a class="dropdown-link" href="standings.html">Tournament Standings</a><a class="dropdown-link is-active" href="plugins-wiki.html">Plugins Wiki</a><a class="dropdown-link" href="faq.html">FAQs</a><a class="dropdown-link" href="links.html">Links &amp; Voting</a><a class="dropdown-link" href="join.html">Join / Contact</a></div>
+          </details>
+        </nav>
+        <div class="header-actions">
+          <a class="online-pill" href="members.html" aria-label="Live server status"><span class="status-dot unknown" data-live-dot></span><span data-player-count>— / 20</span></a>
+          <a class="nav-cta" href="join.html">JOIN US <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+    </header>
+
+
+    <main id="main-content" class="content site-main">
+      <section class="hero hero-interior"><div class="hero-background"></div><div class="container interior-hero-content"><p class="hero-eyebrow">PLUGIN GUIDE</p><h1>ServerChangelogs</h1><p>Read server announcements when you join and reopen earlier updates in Minecraft.</p></div></section>
+      <section class="interior-section"><div class="container"><div class="interior-content"><section class="box"><div class="box-body"><div class="wiki-updated" role="note">
+  <strong>Stable release 1.2.1 · Reviewed December 17, 2026</strong>
+  <span>Use <code>/scl info</code> to check the plugin version. Each command has its own permission. <a href="https://github.com/codingcat2468/ServerChangelogs/releases/tag/v1.2.1" target="_blank" rel="noopener noreferrer">View release 1.2.1</a></span>
+</div>
+<div class="plugin-summary"><span class="plugin-type">SERVER NEWS</span><p>ServerChangelogs shows you what changed since your last visit, right inside Minecraft.</p></div>
+<div class="player-section">
+  <h2><span class="player-badge">PLAYER FEATURE</span> Catch Up on Server Changes</h2>
+  <p>When you join, a window can appear before you enter the world. Look for the unread markers to find new posts, then scroll down to read older ones. The plugin remembers which updates you’ve seen.</p>
+  <p>If you close the window too soon, try <code>/changelog</code> in chat. Use the singular spelling to open the list directly.</p>
+</div>
+<h2>Player Commands</h2>
+<p>Availability depends on your permissions. You can read updates without installing a client mod.</p>
+<table class="command-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>/changelog</code></td><td>Opens the update history when the shortcut is enabled.</td></tr>
+<tr><td><code>/scl view</code></td><td>Opens the same list through the main plugin command.</td></tr>
+<tr><td><code>/scl info</code></td><td>Shows the plugin version and platform if you have permission.</td></tr>
+</tbody></table>
+<div class="admin-section">
+  <h2><span class="admin-badge">ADMIN ONLY</span> Managing Updates</h2>
+  <table class="command-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>/scl create</code></td><td>Opens the editor to write an update. You can save a draft and return to it later.</td></tr>
+<tr><td><code>/scl reload</code></td><td>Reloads settings and language files.</td></tr>
+</tbody></table>
+  <p>Staff with editing permission can edit or remove earlier posts from the changelog window.</p>
+</div>
+<div class="note-box">For longer announcements, visit the <a href="news.html">Server News Archive</a>.</div>
+<div class="wiki-actions"><a class="button-90s" href="plugins-wiki.html">← BACK TO PLUGINS WIKI</a></div></div></section></div></div></section>
+      <section class="community-banner compact-banner"><div class="container banner-inner"><div><p class="eyebrow">PINNACLE SMP</p><h2>Community first. Server second.</h2><p>Whitelisted · Vanilla+ · Paper 26.3 · Java Edition · 18+ only</p></div><a class="button button-gold" href="join.html">JOIN THE COMMUNITY <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></section>
+    </main>
+
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-intro">
+          <a class="footer-brand" href="index.html"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 8-14 4 7 3-4 6 11H3Z"/><path d="m8 12 3-2 3 3"/></svg> <span>PINNACLE SMP</span></a>
+          <p>A small, established Minecraft community built around long-term survival worlds, trust, collaborative projects, and a welcoming atmosphere.</p>
+          <button class="footer-ip" type="button" data-copy-ip="pinnaclesmp.mcserv.fun"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> pinnaclesmp.mcserv.fun</button>
+        </div>
+        <div class="footer-column"><h3>Community</h3><a href="about.html">About Pinnacle</a><a href="season12.html">Season 12</a><a href="members.html">Members</a><a href="standings.html">Tournament Standings</a></div>
+        <div class="footer-column"><h3>Information</h3><a href="news.html">Server News</a><a href="gallery.html">Gallery</a><a href="plugins-wiki.html">Plugins Wiki</a><a href="rules.html">Server Rules</a><a href="faq.html">FAQs</a><a href="links.html">Links &amp; Voting</a></div>
+        <div class="footer-column"><h3>Quick connect</h3>
+          <a href="https://discord.gg/97hdX25n7F" target="_blank" rel="noopener">Pinnacle Discord</a>
+          <a href="http://pinnaclesmp.mcserv.fun:1041/" target="_blank" rel="noopener">Live World Map</a>
+          <a href="join.html">Join / Contact</a>
+          <span class="footer-clock"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> <span data-clock>Eastern Time</span></span>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>© 2012–<span data-year>2026</span> Pinnacle SMP. All rights reserved.</p>
+        <p>Not affiliated with or endorsed by Mojang Studios or Microsoft.</p>
+      </div>
+    </footer>
+    <div class="copy-toast" role="status" aria-live="polite" data-copy-toast>Server address copied</div>
+
+    <script src="assets/major-content.js" defer></script>
+    <script src="assets/theme.js" defer></script>
+  </body>
+</html>
