@@ -54,8 +54,8 @@
           
 
           <div class="wiki-updated" role="note">
-  <strong>Stable release 26.3-1.2.0 · Reviewed December 17, 2026</strong>
-  <span>The Paper 26.3 shop catalog adds Poplar and Camping &amp; Comfort groups. Existing locks, trust settings, mailboxes, and earnings carry over. <a href="https://github.com/mccreeper1318/fragstealers/releases/tag/26.3-1.2.0" target="_blank" rel="noopener noreferrer">View release 26.3-1.2.0</a></span>
+  <strong>26.4.1-1.2.1 Beta 1 · Reviewed December 29, 2026</strong>
+  <span>The shop catalog adds 28 items. Existing locks, shops, mailboxes, and trusted players carry over. <a href="https://github.com/mccreeper1318/fragstealers/releases/tag/26.4.1-1.2.1-beta.1" target="_blank" rel="noopener noreferrer">View release 26.4.1-1.2.1 Beta 1</a></span>
 </div>
 
 
@@ -69,7 +69,8 @@
             <p>Players can protect supported containers, run shops, receive mailed items, and grant specific players limited or full management access without giving up ownership of the protection.</p>
           </div>
 
-          <h2>Paper 26.3 Shop Items</h2>
+          <h2>Shop Items in Paper 26.4.1</h2>
+          <p>The catalog includes 28 new items. Look under <strong>Ice &amp; Snow</strong> for brittle ice, ice crystals, icicles, and brick variants of packed ice and snow. Other groups include the new calcite blocks, Ice Ball, and the Flurry music disc.</p>
           <p>Find Poplar wood in its own group and look under <strong>Camping &amp; Comfort</strong> for items such as straw beds and cushions. The catalog also includes red shrubs, shelf mushrooms, and new wool and concrete stairs and slabs. You can sell specialized explorer maps, but you cannot use them as payment.</p>
 
           <h2>Supported Containers</h2>
@@ -82,6 +83,7 @@
           <div class="note-box">An ordinary <code>[fs]</code> lock works even when the container already holds items. Empty the container before creating a shop or mailbox. Each container can have only one protection type.</div>
 
           <h2>Protected Storage</h2>
+          <div class="warning-box"><strong>Keep jukeboxes away from protected chests.</strong> A jukebox directly below a protected chest can still move discs automatically in an existing setup. Move the jukebox before using the chest. FragStealers blocks new layouts like this during normal placement.</div>
           <ol class="step-list">
             <li>Attach a sign directly to the side of a supported container, or place a standing sign directly above it.</li>
             <li>Put <code>[fs]</code> on the first line.</li>
@@ -92,7 +94,7 @@
             <li>The container cannot be broken until the protection sign is removed.</li>
             <li>Trusted players cannot edit or remove the sign, break the container, or attach another chest half.</li>
             <li>The owner can safely expand a protected single chest into a double chest.</li>
-            <li>Hopper behavior for ordinary locks follows server policy. Shops and mailboxes always block hopper access.</li>
+            <li>Hopper access to ordinary locks depends on server settings. Shops and mailboxes block hopper access. FragStealers checks both halves of a connected chest and blocks dispenser actions that could change protected storage or signs.</li>
           </ul>
 
           <h2>Trusted Player Access</h2>
@@ -138,6 +140,7 @@
             <li>Access-level trusted users can restock only the correct sale material.</li>
           </ul>
 
+          <p>If a purchase or payment collection fails, check your free inventory space and try again. Shops check stack limits before delivery and restore affected balances and items if delivery or saving fails.</p>
           <h3>Finding an Item</h3>
           <p>Choose a category, a subcategory, and then the item. Use <strong>Previous</strong> and <strong>Next</strong> to browse long lists. Choose <strong>Back</strong> to change categories without cancelling setup.</p>
           <p>The shop keeps traded payment stacks intact, including custom names and other item details, until someone authorized collects them.</p>
@@ -155,7 +158,7 @@
             <li>A barrel or single chest mailbox has 27 virtual slots; a double chest mailbox has 54.</li>
             <li>Mailbox items are stored virtually rather than in the physical container.</li>
             <li>The owner receives <strong>You've Got Mail!</strong> after an online deposit and once after joining while mail remains waiting.</li>
-            <li>Master Keys and internal menu items cannot be mailed.</li>
+            <li>Master Keys and internal menu items cannot be mailed. Mailbox menus also block direct drops from pickup slots and unsafe bundle or keyboard moves.</li>
           </ul>
 
           <h2>Normal Player Commands</h2>
@@ -210,7 +213,7 @@
         </div>
       </section>
     </div></div></section>
-      <section class="community-banner compact-banner"><div class="container banner-inner"><div><p class="eyebrow">PINNACLE SMP</p><h2>Community first. Server second.</h2><p>Whitelisted · Vanilla+ · Paper 26.3 · Java Edition · 18+ only</p></div><a class="button button-gold" href="join.html">JOIN THE COMMUNITY <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></section>
+      <section class="community-banner compact-banner"><div class="container banner-inner"><div><p class="eyebrow">PINNACLE SMP</p><h2>Community first. Server second.</h2><p>Whitelisted · Vanilla+ · Paper 26.4.1 · Java Edition · 18+ only</p></div><a class="button button-gold" href="join.html">JOIN THE COMMUNITY <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></section>
     </main>
     
     

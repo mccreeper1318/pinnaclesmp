@@ -9,6 +9,7 @@
   const DIRECT_STATUS_API = 'https://status.pinnaclesmp.org/api/status';
   const MCSTATUS_API = 'https://api.mcstatus.io/v2/status/java/pinnaclesmp.mcserv.fun?query=false&timeout=2.5';
   const MCSRVSTAT_API = 'https://api.mcsrvstat.us/3/pinnaclesmp.mcserv.fun';
+  const DEFAULT_VERSION = 'Paper 26.4.1';
   const CACHE_KEY = 'pinnacle-live-status-v2';
   const LAST_ONLINE_KEY = 'pinnacle-last-confirmed-online-v2';
   const CACHE_TTL = 8000;
@@ -26,9 +27,9 @@
 
   const formatVersion = value => {
     const text = String(value || '').trim();
-    if (!text) return 'Paper 26.3';
+    if (!text) return DEFAULT_VERSION;
     if (/^paper\b/i.test(text)) return text.replace(/^paper/i, 'Paper');
-    const release = text.match(/\b26\.2(?:\.\d+)?\b/);
+    const release = text.match(/\b26\.\d+(?:\.\d+)?\b/);
     if (release) return `Paper ${release[0]}`;
     if (/^\d+(?:\.\d+)+$/.test(text)) return `Paper ${text}`;
     return text;
@@ -40,7 +41,7 @@
     playersOnline: 0,
     playersMax: 20,
     onlinePlayers: [],
-    version: 'Paper 26.3',
+    version: DEFAULT_VERSION,
     source: 'none'
   });
 
