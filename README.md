@@ -1,65 +1,31 @@
 # Pinnacle SMP Website
 
-The official static website for Pinnacle SMP, hosted with GitHub Pages at `www.pinnaclesmp.org`.
+The official [Pinnacle SMP site](https://www.pinnaclesmp.org/) uses plain HTML, CSS and JavaScript. No build step is required.
 
-## Current site
+## Local development and review
 
-The website uses a custom responsive Minecraft community design with live server information and a dedicated Season 12 experience.
+Run `python3 -m http.server 8000` at the repository root and open [localhost:8000](http://localhost:8000/). Keep internal links and image paths relative so they work in a subdirectory too.
 
-Main sections include:
+When you open a pull request, `.github/workflows/pr-preview.yml` publishes a temporary copy under `/pr-preview/pr-<number>/`. Check the preview link on the PR. Test both themes, narrow screens, gallery navigation and a shared profile link. Pushes to `main` deploy the production site through `.github/workflows/deploy-pages.yml`.
 
-- Home, community information, and Season 12
-- Server news cards with standalone article pages
-- Member roster and PinnacleStats player profiles
-- Tournament standings and community events
-- Season 11 and Season 12 screenshot galleries
-- Server rules, FAQs, voting, applications, and contact information
-- Player-facing plugin documentation
-- Direct access to the live world map
+## Site content
 
-## Member profiles and statistics
+- Edit the shared navigation and footer in `assets/theme.js` and both color themes in `assets/theme.css`.
+- Add an article as a standalone HTML page and prepend its entry to `assets/js/news.js`. The home page shows the first three stories. Edit upcoming events in `index.html`.
+- Edit plugin guides in `plugin-*.html` and keep their summaries and versions in `assets/js/guides.js` in sync.
+- Season 11 and 12 galleries use Cloudinary. The gallery links to the full archives. The Links page explains the temporary SquareMap outage.
+- Server status on the Members and Season 12 pages uses `assets/major-content.js`. The footer clock uses Eastern time.
 
-Member profiles use the shared viewer at `profiles/index.html`. The selected player is provided through the `player` query parameter:
+## Members and PinnacleStats
 
-```text
-profiles/index.html?player=McCreeper1318
-```
+Edit `assets/js/members.js` to update names, roles, aliases and head filenames. Image names in `assets/player_heads/` are case-sensitive. The roster count includes de-whitelisted players and excludes banned players. Select the Banned filter to see them separately.
 
-PinnacleStats publishes player data in `assets/player-stats/`, including named snapshots, UUID snapshots, and the statistics index. The profile viewer also includes an embedded fallback for portable, offline copies of the site.
+Share a link like [McCreeper1318](members.html#members/McCreeper1318) to open the profile over the roster. Existing links such as `profiles/index.html?player=McCreeper1318` still open the same player. The dialog and statistics tabs are in `assets/js/profile-stats.js` and `assets/profiles.css`.
 
-## Live features
+PinnacleStats maintains `assets/player-stats/`. The viewer reads published player JSON, keeps the embedded snapshot as a fallback, and flags records older than 14 days. For a published filename with different capitalization, set the member's `statsName` to the exact player name. Members without records still have profiles.
 
-- Minecraft server status and online player count
-- Online member indicators
-- Eastern Time server clock
-- Cloudinary-powered screenshot galleries
-- PinnacleStats player dashboards
-- Live world map
+## Restore the standard logo after New Year 2027
 
-## Development and publishing
-
-The site uses plain HTML, CSS, and JavaScript and does not require a build step. Run a local web server from the repository root when testing network-backed features:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
-Changes pushed to `main` are automatically deployed to `gh-pages` by `.github/workflows/deploy-pages.yml`. Pull requests receive temporary previews through `.github/workflows/pr-preview.yml`.
-
-## Temporary New Year 2027 branding
-
-The New Year's emblem is stored at `assets/images/pinnacle-new-year-2027.webp`. The original logo asset (`assets/images/pinnacle-logo.webp`), header/footer SVG marks, and favicon (`assets/favicon.svg`) are preserved. The earlier Christmas 2026 branding was removed in PR #165.
-
-To restore the standard branding:
-
-1. In `index.html` and `about.html`, set the official logo image `src` back to its `data-standard-logo` value and remove that temporary attribute.
-2. Remove the **New Year 2027 logo override** block at the end of `assets/theme.css`.
-3. Remove the **New Year 2027 favicon** block near the top of `assets/theme.js`.
-
-No original logo assets need to be recreated or downloaded.
-
-## Notice
+In `assets/branding.js`, change `brandName` from `'pinnacle-new-year-2027'` to `'pinnacle-logo'`. This switches the home and About images, header, footer and browser icon together. Keep both WebP originals in `assets/images/` and the matching PNG sizes in `assets/images/brand/`.
 
 Pinnacle SMP is not affiliated with or endorsed by Mojang Studios or Microsoft.

@@ -1,181 +1,89 @@
-(() => {
-  const THEME_STORAGE_KEY = 'pinnacle-theme';
-  const root = document.documentElement;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
 
-  // New Year 2027 favicon. Resolve relative to this script so PR previews work too.
-  const holidayLogoUrl = new URL('images/pinnacle-new-year-2027.webp', document.currentScript.src).href;
-  document.querySelectorAll('link[rel~="icon"]').forEach(icon => {
-    icon.dataset.standardHref = icon.getAttribute('href') || '';
-    icon.href = holidayLogoUrl;
-    icon.type = 'image/webp';
-  });
+const page=document.body.dataset.page
+document.querySelector('header').innerHTML=`<div class="wrap top">
+<a class="brand" href="index.html"><img alt="" width="60" height="56" src="${brandIcon}-60.png" srcset="${brandIcon}-120.png 2x, ${brandIcon}-180.png 3x" decoding="sync" fetchpriority="high">Pinnacle SMP</a>
+<nav id="nav" aria-label="Main">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="news.html">News</a>
+<a href="members.html">Members</a>
+<a href="gallery.html">Gallery</a>
+<div class="more"><button id="more" aria-controls="extra" aria-expanded="false">More <i data-icon="down"></i></button>
+<div id="extra" hidden>
+<a href="season12.html">Season 12</a><a href="rules.html">Server rules</a><a href="plugins-wiki.html">Plugin wiki</a><a href="standings.html">Tournament standings</a><a href="faq.html">FAQs</a><a href="links.html">Links &amp; voting</a><a href="join.html">Join &amp; contact</a>
+</div></div></nav>
+<div class="actions"><button class="square" id="theme"></button>
+<a class="btn discord" href="https://discord.gg/97hdX25n7F" target="_blank" rel="noopener" aria-label="Open Pinnacle Discord"><i data-icon="discord"></i><span>Discord</span></a>
+<button id="menu" class="square" aria-label="Navigation" aria-controls="nav" aria-expanded="false"><i data-icon="menu"></i></button></div>
+</div>
+`
+document.querySelector('#site-footer').outerHTML=`<footer><div class="wrap foot"><div><a class="brand" href="index.html"><img alt="" width="60" height="56" src="${brandIcon}-60.png" srcset="${brandIcon}-120.png 2x, ${brandIcon}-180.png 3x" decoding="sync">Pinnacle SMP</a><div id="time"></div></div>
+<div class="footnav"><a href="about.html">About</a><a href="rules.html">Server rules</a><a href="faq.html">FAQs</a><a href="links.html">Links &amp; voting</a><a href="join.html">Contact staff</a></div>
+<div class="fine">© 2012–<span id="year">2026</span> Pinnacle SMP <span>Not affiliated with or endorsed by Mojang Studios or Microsoft.</span></div></div></footer>
+<dialog id="modal"><button class="square close" aria-label="Close dialog"><i data-icon="close"></i></button><div id="box"></div></dialog><div id="toast" role="status"></div>
+`
+const paths={
+ sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0',
+ moon:'M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z',
+ down:'m6 9 6 6 6-6',next:'m9 5 7 7-7 7',prev:'m15 5-7 7 7 7',
+ copy:'M10 8h9q2 0 2 2v10q0 2-2 2h-9q-2 0-2-2V10q0-2 2-2Zm6-3V4q0-2-2-2H5Q3 2 3 4v10q0 2 2 2h.3',
+ menu:'M3 6h18M3 12h18M3 18h18',close:'M5 5l14 14M5 19 19 5',search:'M17 17l4 4M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',
+ join:'M12.5 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM1.8 20v-1c0-6 13.4-6 13.4 0v1M18.5 7v7M15 10.5h7',
+ check:'m4 12 5 5L20 6',
+ clock:'M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+ cal:'M3 6q0-2 2-2h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2zM3 9h18M8 2v4M16 2v4M8 13h1m3 0h1m3 0h1m-9 4h1m3 0h1',
+ discord:'M20.3 4.7a19 19 0 0 0-4.8-1.5l-.7 1.5a17 17 0 0 0-5.6 0l-.7-1.5a19 19 0 0 0-4.8 1.5C.8 9 .1 13 .5 17a19 19 0 0 0 5.9 3l1.3-2.1-1.9-1 .5-.4a13.9 13.9 0 0 0 11.4 0l.5.4-1.9 1 1.3 2.1a19 19 0 0 0 5.9-3c.4-4-.3-8-3.2-12.3ZM8.2 14.9c-2.7 0-2.7-5 0-5s2.7 5 0 5Zm7.6 0c-2.7 0-2.7-5 0-5s2.7 5 0 5Z'
+}
+function icon(key){return '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico" '+(key==='discord'?'fill="currentColor" fill-rule="evenodd"':'fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"')+'><path d="'+paths[key]+'"/></svg>'}
+$$('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon))
+function setTheme(t){
+ document.documentElement.dataset.theme=t;const title='Switch to '+(t==='light'?'dark':'light')+' theme'
+ $('#theme').innerHTML=icon(t==='light'?'moon':'sun');$('#theme').setAttribute('aria-label',title);$('#theme').title=title
+ try{localStorage.setItem('ps-theme',t)}catch{}
+}
+setTheme(document.documentElement.dataset.theme||'dark')
+$('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light')
+function menus(more=false,mobile=false){
+ $('#extra').hidden=!more;$('#more').setAttribute('aria-expanded',more)
+ $('#menu').setAttribute('aria-expanded',mobile);$('#menu').innerHTML=icon(mobile?'close':'menu')
+ $('#nav').classList.toggle('open',mobile)
+}
+$('#more').onclick=()=>menus($('#extra').hidden);$('#menu').onclick=e=>{e.stopPropagation();menus(false,!$('#nav').classList.contains('open'))}
+document.addEventListener('click',e=>{if(!e.target.closest('nav,#menu')||e.target.closest('a'))menus()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menus()})
+const modal=$('#modal')
+modal.querySelector('.close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+function show(body,type=''){modal.className=type;$('#box').innerHTML=body;modal.showModal()}
+function time(){$('#time').innerHTML=icon('clock')+'Server time · '+new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',timeZoneName:'short'})}
+time();setInterval(time,15000)
+const ip='pinnaclesmp.mcserv.fun'
+let toastTimer
+async function copyIP(){
+ try{await navigator.clipboard.writeText(ip)}catch{
+ const temp=document.createElement('textarea');temp.value=ip;document.body.append(temp);temp.select()
+ let ok=false;try{ok=document.execCommand('copy')}catch{}temp.remove()
+ if(!ok){show('<h2>Copy server address</h2><input aria-label="Server address" readonly value="'+ip+'">');$('#box input').select();return}
+ }
+ $('#toast').innerHTML=icon('check')+'Server address copied';$('#toast').classList.add('on')
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('on'),2400)
+}
 
-  const readStoredTheme = () => {
-    try {
-      return window.localStorage.getItem(THEME_STORAGE_KEY) === 'light' ? 'light' : 'dark';
-    } catch {
-      return 'dark';
-    }
-  };
-
-  const writeStoredTheme = theme => {
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Theme still works for the current page when storage is unavailable.
-    }
-  };
-
-  let activeTheme = readStoredTheme();
-  root.dataset.theme = activeTheme;
-
-  const themeScript = document.currentScript || Array.from(document.scripts).find(script => /\/assets\/theme\.js(?:\?|$)/.test(script.src));
-  if (!document.querySelector('link[data-dark-mode-styles]')) {
-    const themeStyles = document.createElement('link');
-    themeStyles.rel = 'stylesheet';
-    themeStyles.dataset.darkModeStyles = '';
-    themeStyles.href = themeScript?.src
-      ? new URL('dark-mode.css', themeScript.src).href
-      : new URL('assets/dark-mode.css', document.baseURI).href;
-    document.head.appendChild(themeStyles);
-  }
-
-  const updateThemeControls = theme => {
-    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
-      const isDark = theme === 'dark';
-      const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
-      button.setAttribute('aria-checked', String(isDark));
-      button.setAttribute('aria-label', label);
-      button.setAttribute('title', label);
-    });
-  };
-
-  const applyTheme = (theme, persist = false) => {
-    activeTheme = theme === 'light' ? 'light' : 'dark';
-    root.dataset.theme = activeTheme;
-
-    const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.setAttribute('content', activeTheme === 'dark' ? '#0d1b27' : '#102b48');
-
-    updateThemeControls(activeTheme);
-    if (persist) writeStoredTheme(activeTheme);
-  };
-
-  applyTheme(activeTheme);
-
-  const headerActions = document.querySelector('.header-actions');
-  if (headerActions && !headerActions.querySelector('[data-theme-toggle]')) {
-    const themeToggle = document.createElement('button');
-    themeToggle.className = 'theme-toggle';
-    themeToggle.type = 'button';
-    themeToggle.dataset.themeToggle = '';
-    themeToggle.setAttribute('role', 'switch');
-    themeToggle.innerHTML = '<span class="theme-toggle__thumb" aria-hidden="true"></span>';
-    themeToggle.addEventListener('click', () => {
-      applyTheme(activeTheme === 'dark' ? 'light' : 'dark', true);
-    });
-    headerActions.appendChild(themeToggle);
-    updateThemeControls(activeTheme);
-  }
-
-  window.addEventListener('storage', event => {
-    if (event.key === THEME_STORAGE_KEY) applyTheme(event.newValue === 'light' ? 'light' : 'dark');
-  });
-
-  const menuButton = document.querySelector('[data-menu-toggle]');
-  const menu = document.getElementById('primary-navigation');
-
-  if (menuButton && menu) {
-    menuButton.addEventListener('click', () => {
-      const expanded = menuButton.getAttribute('aria-expanded') !== 'true';
-      menuButton.setAttribute('aria-expanded', String(expanded));
-      menuButton.setAttribute('aria-label', expanded ? 'Close navigation' : 'Open navigation');
-      menu.classList.toggle('is-open', expanded);
-    });
-
-    document.addEventListener('click', event => {
-      if (!menu.contains(event.target) && !menuButton.contains(event.target)) {
-        menu.classList.remove('is-open');
-        menuButton.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
-
-  document.querySelectorAll('.nav-more').forEach(dropdown => {
-    document.addEventListener('click', event => {
-      if (!dropdown.contains(event.target)) dropdown.open = false;
-    });
-  });
-
-  let toastTimer;
-  document.addEventListener('click', async event => {
-    const button = event.target.closest('[data-copy-ip]');
-    if (!button) return;
-
-    const address = button.dataset.copyIp || 'pinnaclesmp.mcserv.fun';
-    let copied = false;
-
-    if (navigator.clipboard && window.isSecureContext) {
-      try {
-        await navigator.clipboard.writeText(address);
-        copied = true;
-      } catch {
-        copied = false;
-      }
-    }
-
-    if (!copied) {
-      const field = document.createElement('textarea');
-      field.value = address;
-      field.setAttribute('readonly', '');
-      field.style.position = 'fixed';
-      field.style.left = '-9999px';
-      document.body.appendChild(field);
-      field.select();
-      try {
-        copied = document.execCommand('copy');
-      } catch {
-        copied = false;
-      }
-      field.remove();
-    }
-
-    const toast = document.querySelector('[data-copy-toast]');
-    if (toast) {
-      toast.textContent = copied ? 'Server address copied' : address;
-      toast.classList.add('is-visible');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2400);
-    }
-  });
-
-  document.querySelectorAll('[data-year]').forEach(element => {
-    element.textContent = String(new Date().getFullYear());
-  });
-
-  const renderClock = () => {
-    document.querySelectorAll('[data-clock]').forEach(element => {
-      element.textContent = new Date().toLocaleString('en-US', {
-        timeZone: 'America/New_York',
-        weekday: 'short',
-        hour: 'numeric',
-        minute: '2-digit',
-        timeZoneName: 'short',
-      });
-    });
-  };
-
-  renderClock();
-  window.setInterval(renderClock, 30000);
-
-  if (location.hash) {
-    let target;
-    try {
-      target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    } catch {
-      target = document.getElementById(location.hash.slice(1));
-    }
-
-    if (target instanceof HTMLDetailsElement) target.open = true;
-  }
-})();
+$('#year').textContent=new Date().getFullYear()
+if($('#copy'))$('#copy').onclick=copyIP
+const active=page.startsWith('news-')?'news':page.startsWith('plugin-')?'plugins-wiki':page.startsWith('gallery-')?'gallery':page
+const current=document.querySelector('#nav a[href="'+active+'.html"]')
+current?.setAttribute('aria-current','page')
+$('#more').classList.toggle('current',!!$('#extra [aria-current]'))
+document.querySelectorAll('[data-brand]').forEach(image=>image.src=brandLogo)
+document.querySelectorAll('[data-item]').forEach(slot=>slot.outerHTML=item(slot.dataset.item))
+if($('.slides')){
+ let i=0
+ $$('.slides button').forEach(b=>b.onclick=()=>{
+ i=b.dataset.index!==undefined?+b.dataset.index:(3+i+Number(b.dataset.slide))%3
+ $$('.art').forEach((el,j)=>el.classList.toggle('active',i===j))
+ $$('.dots button').forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+ })
+}
+document.querySelectorAll('details:target').forEach(section=>section.open=true)
