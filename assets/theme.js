@@ -20,7 +20,8 @@ document.querySelector('header').innerHTML=`<div class="wrap top">
 `
 document.querySelector('#site-footer').outerHTML=`<footer><div class="wrap foot"><div><a class="brand" href="index.html"><img alt="" width="60" height="56" src="${brandIcon}-60.png" srcset="${brandIcon}-120.png 2x, ${brandIcon}-180.png 3x" decoding="sync">Pinnacle SMP</a><div id="time"></div></div>
 <div class="footnav"><a href="about.html">About</a><a href="rules.html">Server rules</a><a href="faq.html">FAQs</a><a href="links.html">Links &amp; voting</a><a href="join.html">Contact staff</a></div>
-<div class="fine">© 2012–<span id="year">2026</span> Pinnacle SMP <span>Not affiliated with or endorsed by Mojang Studios or Microsoft.</span></div></div></footer>
+<div class="fine"><span>© 2012–${new Date().getFullYear()} Pinnacle SMP</span>
+<span>Not affiliated with or endorsed by Mojang Studios or Microsoft.</span></div></div></footer>
 <dialog id="modal"><button class="square close" aria-label="Close dialog"><i data-icon="close"></i></button><div id="box"></div></dialog><div id="toast" role="status"></div>
 `
 const paths={
@@ -70,7 +71,6 @@ async function copyIP(){
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('on'),2400)
 }
 
-$('#year').textContent=new Date().getFullYear()
 if($('#copy'))$('#copy').onclick=copyIP
 const active=page.startsWith('news-')?'news':page.startsWith('plugin-')?'plugins-wiki':page.startsWith('gallery-')?'gallery':page
 const current=document.querySelector('#nav a[href="'+active+'.html"]')
