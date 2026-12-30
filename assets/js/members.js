@@ -178,7 +178,13 @@ const members = [
   {
     "name": "mafioso",
     "role": "New Members",
-    "statsName": "Mafioso"
+    "statsName": "Mafioso",
+    "src": "mafioso.png"
+  },
+  {
+    "name": "tiih_",
+    "role": "New Members",
+    "src": "tiih_.png"
   },
   {
     "name": "laurentziu143",
@@ -193,7 +199,8 @@ const members = [
   },
   {
     "name": "LilyOfTheVale08",
-    "role": "De-whitelisted"
+    "role": "De-whitelisted",
+    "src": "LilyOfTheVale08.png"
   },
   {
     "name": "ImThaBLADE",
@@ -231,19 +238,23 @@ const members = [
   },
   {
     "name": "Oddly_Mark",
-    "role": "De-whitelisted"
+    "role": "De-whitelisted",
+    "src": "Oddly_Mark.png"
   },
   {
     "name": "iBullyTTVs",
-    "role": "De-whitelisted"
+    "role": "De-whitelisted",
+    "src": "iBullyTTVs.png"
   },
   {
     "name": "Itz_Kayak",
-    "role": "De-whitelisted"
+    "role": "De-whitelisted",
+    "src": "Itz_Kayak.png"
   },
   {
     "name": "EchxStray",
-    "role": "De-whitelisted"
+    "role": "De-whitelisted",
+    "src": "EchxStray.png"
   },
   {
     "name": "Sleepy_Carson",
@@ -308,7 +319,8 @@ const members = [
   },
   {
     "name": "Jotto1025",
-    "role": "De-whitelisted"
+    "role": "De-whitelisted",
+    "src": "Jotto1025.png"
   },
   {
     "name": "MrWaik",
@@ -327,7 +339,8 @@ const members = [
   },
   {
     "name": "Dracadonix",
-    "role": "De-whitelisted"
+    "role": "De-whitelisted",
+    "src": "Dracadonix.png"
   },
   {
     "name": "Ciupi8983",
