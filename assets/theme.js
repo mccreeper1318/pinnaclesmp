@@ -26,6 +26,14 @@ document.querySelector('#site-footer').outerHTML=`<footer><div class="wrap foot"
 <dialog id="modal"><button class="square close" aria-label="Close dialog"><i data-icon="close"></i></button><div id="box"></div></dialog><div id="toast" role="status"></div>
 `
 const paths={
+ external:'M14 5h5v5m0-5-9 9M10 5H5v14h14v-5',
+ people:'M12 20v-2c0-5-10-5-10 0v2m8-12a3 3 0 1 1-6 0 3 3 0 1 1 6 0m6-3a3 3 0 0 1 0 6m0 3q6 0 6 5v1',
+ gallery:'M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8h.2',
+ vote:'M5 11v10h14V11M2 11h20M9 6l3 3 6-6M9 15h6',
+ speech:'M3 4h18v13H9l-6 4zM8 9h8m-8 4h5',
+ heart:'M12 21 3 12C-1 5 7 0 12 7c5-7 13-2 9 5z',
+ server:'M3 4h18v6H3zM3 14h18v6H3zM7 7h.1M7 17h.1',
+ border:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
  doc:'M6 2.5h8l5 5v14H5v-19zM14 3v5h5M9 12h6m-6 4h5',
  link:'m10 14 4-4m-5 1-2 2a4 4 0 0 0 5.6 5.6l3-3m-7-7 3-3A4 4 0 0 1 17 11l-2 2',
  sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0',
