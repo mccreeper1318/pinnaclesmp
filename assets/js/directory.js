@@ -9,15 +9,6 @@ function card(story, index) {
   </a>`
 }
 
-function guideCard(guide) {
-  return `<a class="panel story" href="${guide.id}.html">
-    <div class="storytext">
-      <div class="meta"><span>${guide.tag}</span></div>
-      <h3>${guide.title}</h3><p>${guide.desc}</p><small>${guide.version}</small>
-    </div>
-  </a>`
-}
-
 function avatar(member, alt = '') {
   return member.src
     ? `<img src="assets/player_heads/${member.src}" alt="${alt}">`
@@ -32,20 +23,17 @@ function memberCard(member) {
 
 function directoryData(id) {
   if (id === 'members') return members
-  if (id === 'plugins-wiki') return guides
   return news
 }
 
 function collection(id) {
   const roster = id === 'members'
-  const wiki = id === 'plugins-wiki'
   const list = directoryData(id)
-  const title = roster ? 'Members' : wiki ? 'Plugin wiki' : 'Server news'
+  const title = roster ? 'Members' : 'Server news'
   const hint = roster
     ? list.filter(m => m.role !== 'Banned').length + ' members including de-whitelisted players. Banned players are listed separately.'
-    : wiki ? 'Player guides for Paper 26.4.1 · Updated December 31, 2026'
-           : 'Updates, events and announcements from Pinnacle SMP.'
-  const label = 'Search ' + (wiki ? 'plugins' : title.toLowerCase())
+    : 'Updates, events and announcements from Pinnacle SMP.'
+  const label = 'Search ' + title.toLowerCase()
   const options = [...new Set(list.map(v => v.role || v.type).filter(Boolean))]
   const dropdown = options.length ? `
     <label class="select">
@@ -73,7 +61,7 @@ function renderResults(id) {
     const text = [v.name, v.aliases, v.title, v.desc, v.tag, v.date, v.type].join(' ')
     return included && text.toLowerCase().includes(query)
   })
-  const render = roster ? memberCard : id === 'plugins-wiki' ? guideCard : v => card(v, news.indexOf(v))
+  const render = roster ? memberCard : v => card(v, news.indexOf(v))
   $('#results').innerHTML = result.length
     ? `<div class="${roster ? 'roster' : 'grid'}">${result.map(render).join('')}</div>`
     : '<p class="lead">No matches. Try a different search or filter.</p>'
