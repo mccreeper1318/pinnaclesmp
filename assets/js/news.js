@@ -1,5 +1,12 @@
 const news = [
   {
+    "type": "News",
+    "date": "Dec 30, 2026",
+    "title": "2026 in Review and What’s Ahead in 2027",
+    "desc": "BadFiction caught more fish than the rest of us combined. MC looks back at Season 12 as Pinnacle gets ready to turn 15.",
+    "id": "news-2026-year-in-review"
+  },
+  {
     "type": "Update",
     "date": "Dec 29, 2026",
     "title": "Paper 26.4.1 Beta Is Live",
