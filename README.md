@@ -12,7 +12,7 @@ When you open a pull request, `.github/workflows/pr-preview.yml` publishes a tem
 
 - Edit the shared navigation and footer in `assets/theme.js` and both color themes in `assets/theme.css`.
 - Add an article as a standalone HTML page and prepend its entry to `assets/js/news.js`. The home page shows the first three stories. Edit upcoming events in `index.html`.
-- Edit plugin guides in `plugin-*.html` and keep their summaries and versions in `assets/js/guides.js` in sync.
+- Edit Help articles, FAQ flags and plugin versions in `assets/js/help-topics.js`. Keep IDs stable for shared links. After adding topics or articles or changing titles, run `node scripts/help-pages.mjs` and commit the generated pages. Existing FAQ and Plugin Wiki URLs redirect to Help.
 - Season 11 and 12 galleries use Cloudinary. The gallery links to the full archives. The Links page explains the temporary SquareMap outage.
 - Server status on the Members and Season 12 pages uses `assets/major-content.js`. The footer clock uses Eastern time.
 
