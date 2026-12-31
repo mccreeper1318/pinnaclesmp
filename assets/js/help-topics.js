@@ -64,10 +64,17 @@ const topics=[
    },
    {
     "title": "How old is the current world?",
-    "body": "<p>Season 12 started on April 14, 2026. There’s no fixed reset schedule. Resetting the world requires at least 90% agreement in a member vote. <a href=\"season12.html\">Explore Season 12</a>.</p>",
+    "body": "<p>Season 12 started on April 14, 2026. There’s no fixed reset schedule. Resetting the world requires at least 90% agreement in a member vote. <a href=\"season12.html\">Explore Season 12</a>.</p><p><a href=\"help/topics/gameplay/how-do-we-change-seasons/\">How do we change seasons?</a></p>",
     "faq": true,
     "staff": false,
     "id": "how-old-is-the-current-world"
+   },
+   {
+    "title": "How do we change seasons?",
+    "body": "<p>At Pinnacle, a season lasts as long as the community wants to keep playing in the same world. We don’t reset on a calendar. A new season starts when we open a fresh world.</p>\n<div class=\"note-box\"><strong>Season 12 is ongoing.</strong> There’s no reset planned. You can keep working on your builds.</div>\n<h2>Who decides when to reset?</h2>\n<p>Members decide in a server-wide vote. A reset needs <strong>at least 90% agreement</strong>. If support falls short of that mark, we keep the current world and continue the season.</p>\n<p>For example, 85% support would be a majority, but the world would stay open. At 90%, the vote meets the reset requirement.</p>\n<h2>What changes when a new season begins?</h2>\n<p>Everyone starts in a fresh world. Members explore together and build up spawn, roads, farms and shops from scratch. That’s how we moved from Season 11 to <a href=\"season12.html\">Season 12</a> on April 14, 2026.</p>\n<h2>Does a Minecraft update start a new season?</h2>\n<p>No. We moved to Paper 26.2 and later updated to 26.4.1 in the same Season 12 world. A vote to expand or remove the world border is also a separate decision. It changes where we can build without starting over.</p>\n<h2>Where will I hear about a change?</h2>\n<p>Follow announcements in <a href=\"https://discord.gg/97hdX25n7F\">Pinnacle Discord</a> and check <a href=\"news.html\">server news</a> for updates. You can also <a href=\"links.html#forms\">ask staff</a> about a specific build or project.</p>",
+    "faq": true,
+    "staff": false,
+    "id": "how-do-we-change-seasons"
    },
    {
     "title": "Where is the server hosted?",

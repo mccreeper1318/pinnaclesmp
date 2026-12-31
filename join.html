@@ -16,35 +16,74 @@
     <title>Join and Contact | Pinnacle SMP</title>
     <script src="assets/branding.js"></script>
     <link rel="stylesheet" href="assets/theme.css">
+    <link rel="stylesheet" href="assets/community.css">
     <script>try{document.documentElement.dataset.theme=localStorage.getItem('ps-theme')||'dark'}catch{}</script>
   </head>
   <body data-page="join">
     <a class="skip" id="skip" href="#main">Skip navigation</a>
     <header></header>
-    <main id="main" tabindex="-1" class="wrap inside reading">
-      <div class="crumbs"><a href="index.html">Home</a><i data-icon="next"></i><span>Join Pinnacle SMP</span></div>
-      <h1>Join Pinnacle SMP</h1>
-      <p class="lead">Whitelist applications are open.</p>
-      <div class="panel prose apply">
-        <h2>Before you apply</h2>
-        <p>You must be 18 or older. Read the <a href="rules.html">server rules</a>, then join Pinnacle Discord to submit your application. Staff may ask for a short interview.</p>
-        <div class="buttons"><a class="btn action" href="https://discord.gg/97hdX25n7F" target="_blank" rel="noopener"><i data-icon="discord"></i>Apply on Discord</a><a href="rules.html" class="btn">Read the rules</a>
+    <main id="main" tabindex="-1">
+      <section class="vista lake">
+        <div class="wrap">
+          <h1>Join Pinnacle SMP</h1>
+          <p>Whitelist applications are open for players aged 18 and up.</p>
         </div>
-        <h2>Already approved?</h2>
-        <p>Open Minecraft Java Edition 26.4.1 and check <strong>#server-info</strong> on Discord for connection instructions.</p>
-        <button id="copy" class="btn">pinnaclesmp.mcserv.fun<i data-icon="copy"></i></button>
-        <h2>Contact staff</h2>
-        <div class="scroll">
-          <table class="download-table"> <tbody>
-              <tr><th>Reason</th><th>Official Link</th></tr>
-              <tr><td>General question or contact request</td><td><a href="https://forms.gle/iLaR76yLUEnRFyt58" target="_blank" rel="noopener">Contact Us Form</a></td></tr>
-              <tr><td>Appeal a ban</td><td><a href="https://forms.gle/2Wp7HmhhMbxEsafM7" target="_blank" rel="noopener">Ban Appeal Form</a></td></tr>
-              <tr><td>Suggest a plugin</td><td><a href="https://forms.gle/gB6qyvpkKUXfC9jr9" target="_blank" rel="noopener">Plugin Suggestions Form</a></td></tr> </tbody>
-          </table>
+      </section>
+      <div class="wrap layout">
+        <div class="duo">
+          <section>
+            <div class="cap">
+              <h2>How to apply</h2>
+            </div>
+            <div class="panel applybox">
+              <ol>
+                <li>
+                  <h3>Check your eligibility</h3>
+                  <p>You must be at least 18 years old to join Pinnacle SMP.</p>
+                </li>
+                <li>
+                  <h3>Read the server rules</h3>
+                  <p>Review our <a class="inline" href="rules.html">community and gameplay rules</a> before applying.</p>
+                </li>
+                <li>
+                  <h3>Apply on Discord</h3>
+                  <p>Submit your whitelist application in Pinnacle Discord. Staff may ask you to join a short interview.</p>
+                </li>
+              </ol>
+              <a class="btn action" href="https://discord.gg/97hdX25n7F" target="_blank" rel="noopener"><i data-icon="discord"></i>Apply on Discord</a>
+            </div>
+          </section>
+          <section>
+            <div class="cap">
+              <h2>Already approved?</h2>
+            </div>
+            <div class="panel connect">
+              <div class="landscape" aria-hidden="true"></div>
+              <div class="connect-info">
+                <h3>Minecraft Java Edition 26.4.1</h3>
+                <p>Check <strong>#server-info</strong> in Discord for the latest instructions. In Multiplayer, add the server using this address.</p>
+                <button id="copy" class="btn" aria-label="Copy server address pinnaclesmp.mcserv.fun">pinnaclesmp.mcserv.fun<i data-icon="copy"></i></button>
+                <a class="inline" href="help/topics/getting-started/">Connection help</a>
+              </div>
+            </div>
+          </section>
         </div>
+        <section id="contact">
+          <div class="cap">
+            <h2>Contact staff</h2>
+          </div>
+          <div class="trio">
+            <a class="panel portal" href="https://forms.gle/iLaR76yLUEnRFyt58" target="_blank" rel="noopener"><span class="pixel" data-pixel="paper"></span><div><h3>Contact staff</h3><p>Ask a question or report a problem.</p></div><i data-icon="next"></i></a>
+            <a class="panel portal" href="https://forms.gle/2Wp7HmhhMbxEsafM7" target="_blank" rel="noopener"><span class="pixel" data-pixel="shield"></span><div><h3>Appeal a ban</h3><p>Request a review of a server or community ban.</p></div><i data-icon="next"></i></a>
+            <a class="panel portal" href="https://forms.gle/gB6qyvpkKUXfC9jr9" target="_blank" rel="noopener"><span class="pixel" data-pixel="pick"></span><div><h3>Suggest a plugin</h3><p>Propose a plugin or technical improvement.</p></div><i data-icon="next"></i></a>
+          </div>
+        </section>
       </div>
     </main>
     <div id="site-footer"></div>
+    <script src="assets/js/items.js"></script>
     <script src="assets/theme.js"></script>
+    <script src="assets/js/help-icons.js"></script>
+    <script src="assets/js/community.js"></script>
   </body>
 </html>
