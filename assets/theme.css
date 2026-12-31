@@ -437,8 +437,12 @@ a.panel:hover,button.panel:hover {
   filter: drop-shadow(0 4px 4px #05091544);
   transition: transform .2s;
 }
-.tile:hover .item {
-  transform: translateY(-2px) rotate(-4deg);
+@media (prefers-reduced-motion: no-preference) {
+  .tile:hover .item,
+  [data-page="help"] main a:is(:hover, :focus-visible) .item,
+  .topicTitle .help-art:hover .item {
+    transform: translateY(-2px) rotate(-4deg);
+  }
 }
 .tile>.ico {
   margin-left: auto;
@@ -920,6 +924,17 @@ dialog::backdrop {
   }
   .lower {
     gap: 20px;
+  }
+}
+@media(min-width:961px) and (max-width:1190px) {
+  .top nav {
+    gap: 16px;
+  }
+  .top,.actions {
+    gap: 12px;
+  }
+  .wrap.top {
+    width: 94%;
   }
 }
 @media(max-width:1090px) {

@@ -9,9 +9,10 @@ document.querySelector('header').innerHTML=`<div class="wrap top">
 <a href="news.html">News</a>
 <a href="members.html">Members</a>
 <a href="gallery.html">Gallery</a>
+<a href="help/">Help</a>
 <div class="more"><button id="more" aria-controls="extra" aria-expanded="false">More <i data-icon="down"></i></button>
 <div id="extra" hidden>
-<a href="season12.html">Season 12</a><a href="rules.html">Server rules</a><a href="plugins-wiki.html">Plugin wiki</a><a href="standings.html">Tournament standings</a><a href="faq.html">FAQs</a><a href="links.html">Links &amp; voting</a><a href="join.html">Join &amp; contact</a>
+<a href="season12.html">Season 12</a><a href="rules.html">Server rules</a><a href="standings.html">Tournament standings</a><a href="links.html">Links &amp; voting</a><a href="join.html">Join &amp; contact</a>
 </div></div></nav>
 <div class="actions"><button class="square" id="theme"></button>
 <a class="btn discord" href="https://discord.gg/97hdX25n7F" target="_blank" rel="noopener" aria-label="Open Pinnacle Discord"><i data-icon="discord"></i><span>Discord</span></a>
@@ -19,12 +20,14 @@ document.querySelector('header').innerHTML=`<div class="wrap top">
 </div>
 `
 document.querySelector('#site-footer').outerHTML=`<footer><div class="wrap foot"><div><a class="brand" href="index.html"><img alt="" width="60" height="56" src="${brandIcon}-60.png" srcset="${brandIcon}-120.png 2x, ${brandIcon}-180.png 3x" decoding="sync">Pinnacle SMP</a><div id="time"></div></div>
-<div class="footnav"><a href="about.html">About</a><a href="rules.html">Server rules</a><a href="faq.html">FAQs</a><a href="links.html">Links &amp; voting</a><a href="join.html">Contact staff</a></div>
+<div class="footnav"><a href="about.html">About</a><a href="rules.html">Server rules</a><a href="help/">Help</a><a href="links.html">Links &amp; voting</a><a href="join.html">Contact staff</a></div>
 <div class="fine"><span>© 2012–${new Date().getFullYear()} Pinnacle SMP</span>
 <span>Not affiliated with or endorsed by Mojang Studios or Microsoft.</span></div></div></footer>
 <dialog id="modal"><button class="square close" aria-label="Close dialog"><i data-icon="close"></i></button><div id="box"></div></dialog><div id="toast" role="status"></div>
 `
 const paths={
+ doc:'M6 2.5h8l5 5v14H5v-19zM14 3v5h5M9 12h6m-6 4h5',
+ link:'m10 14 4-4m-5 1-2 2a4 4 0 0 0 5.6 5.6l3-3m-7-7 3-3A4 4 0 0 1 17 11l-2 2',
  sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0',
  moon:'M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z',
  down:'m6 9 6 6 6-6',next:'m9 5 7 7-7 7',prev:'m15 5-7 7 7 7',
@@ -72,8 +75,8 @@ async function copyIP(){
 }
 
 if($('#copy'))$('#copy').onclick=copyIP
-const active=page.startsWith('news-')?'news':page.startsWith('plugin-')?'plugins-wiki':page.startsWith('gallery-')?'gallery':page
-const current=document.querySelector('#nav a[href="'+active+'.html"]')
+const active=page.startsWith('news-')?'news':page.startsWith('gallery-')?'gallery':page
+const current=document.querySelector('#nav a[href="'+(active==='help'?'help/':active+'.html')+'"]')
 current?.setAttribute('aria-current','page')
 $('#more').classList.toggle('current',!!$('#extra [aria-current]'))
 document.querySelectorAll('[data-brand]').forEach(image=>image.src=brandLogo)
