@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Member Profile | Pinnacle SMP</title>
+  <script>
+    // Preserve shared links, including those served from a pull request subdirectory.
+    const name = new URLSearchParams(location.search).get('player') || '';
+    const target = new URL('../members.html', location.href);
+    if (/^[A-Za-z0-9_-]+$/.test(name)) target.hash = 'members/' + name;
+    location.replace(target.href);
+  </script>
+</head>
+<body><a href="../members.html">View members</a></body>
+</html>
