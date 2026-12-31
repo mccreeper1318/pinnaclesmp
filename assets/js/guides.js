@@ -37,7 +37,7 @@ const guides = [
   {
     "title": "FragGuard",
     "tag": "SECURITY &amp; RECOVERY",
-    "version": "26.4.1-1.2.3 Beta 1",
+    "version": "26.4.1-1.2.3 Beta 2",
     "desc": "See which ice and jukebox changes staff can investigate and when a rollback is safe.",
     "id": "plugin-fragguard"
   },
