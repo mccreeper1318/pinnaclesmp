@@ -187,6 +187,11 @@ const members = [
     "src": "tiih_.png"
   },
   {
+    "name": "LeChatTigre",
+    "role": "New Members",
+    "src": "LeChatTigre.png"
+  },
+  {
     "name": "laurentziu143",
     "role": "De-whitelisted",
     "src": "laurentziu143.png",
