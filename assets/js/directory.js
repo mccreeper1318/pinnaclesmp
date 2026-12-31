@@ -43,7 +43,7 @@ function collection(id) {
   const title = roster ? 'Members' : wiki ? 'Plugin wiki' : 'Server news'
   const hint = roster
     ? list.filter(m => m.role !== 'Banned').length + ' members including de-whitelisted players. Banned players are listed separately.'
-    : wiki ? 'Player guides for Paper 26.4.1 · Reviewed December 29, 2026'
+    : wiki ? 'Player guides for Paper 26.4.1 · Updated December 31, 2026'
            : 'Updates, events and announcements from Pinnacle SMP.'
   const label = 'Search ' + (wiki ? 'plugins' : title.toLowerCase())
   const options = [...new Set(list.map(v => v.role || v.type).filter(Boolean))]
