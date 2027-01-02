@@ -1,5 +1,5 @@
 // Set to 'pinnacle-logo' after the 2027 celebration.
-const brandName = 'pinnacle-new-year-2027';
+const brandName = 'pinnacle-logo';
 const brandLogo = 'assets/images/' + brandName + '.webp';
 const brandIcon = 'assets/images/brand/' + brandName;
 
